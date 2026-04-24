@@ -1,6 +1,20 @@
 # Snake Guy
 
-A tiny Godot 4.6 toy: a slithery top-down snake you drive around the screen. The whole snake — head, eyes, tapered body, grassy backdrop — is drawn from code in a single script. No sprites, no assets.
+![Snake Guy in action](snakey.gif)
+
+A tiny Godot 4.6 toy: a slithery top-down snake you drive around the screen.
+
+## How it was made
+
+This whole project was built by [**godot-ai**](https://github.com/hi-godot/godot-ai) — an MCP server that lets an AI agent drive the Godot editor directly. Every node, script, and input action here was authored through MCP tool calls; no human hands on the editor.
+
+Everything you see is **drawn procedurally from code**. The head, the eyes, the tapered body segments, even the grassy backdrop are all `_draw()` calls with circles and arcs. No sprites, no textures, no art assets — just math.
+
+### The v1 prompt
+
+> make me little snake guy
+
+That's it. One line. The agent figured out the rest: a `Node2D` root, a physics loop, `rotate_toward` for smooth head turning, and a lerp-based chain for the slithery trail.
 
 ## Controls
 
@@ -11,7 +25,7 @@ A tiny Godot 4.6 toy: a slithery top-down snake you drive around the screen. The
 | Left  | `A` / `←` |
 | Right | `D` / `→` |
 
-The head smoothly rotates toward the input direction; body segments ease into place behind it for a slithering trail. The snake is soft-clamped to the viewport.
+The head smoothly rotates toward the input direction; body segments ease into place behind it. The snake is soft-clamped to the viewport.
 
 ## Running it
 
@@ -27,7 +41,7 @@ The head smoothly rotates toward the input direction; body segments ease into pl
 
 ## Tuning
 
-Exported vars on the root `Snake` node in the scene let you tweak it live:
+Exported vars on the root `Snake` node let you tweak it live:
 
 - `segment_count` — how long the body is.
 - `head_radius`, `segment_radius`, `segment_spacing` — size and tightness.
