@@ -1,0 +1,26 @@
+# Godot 4+ ignores
+.godot/
+.import/
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# System / editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# Mono/.NET (unused here, but safe to pre-ignore)
+.mono/
+data_*/
+
+# Exports
+export.cfg
+export_presets.cfg
+builds/
+*.exe
+*.pck
+*.zip
